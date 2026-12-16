@@ -1,9 +1,9 @@
 name: Build APK
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main ]
-  workflow_dispatch:
 
 jobs:
   build:
@@ -27,7 +27,11 @@ jobs:
       - name: Create Android project files
         run: |
           mkdir -p app/src/main/assets
-          mkdir -p app/src/main/java/com/toolnova/myapp
+
+          APP_NAME=$(python3 -c "import json; print(json.load(open('app.json')).get('app_name','MyApp'))" 2>/dev/null || echo "MyApp")
+          PKG_NAME=$(python3 -c "import json; print(json.load(open('app.json')).get('package_name','com.toolnova.myapp'))" 2>/dev/null || echo "com.toolnova.myapp")
+          JAVA_PATH=$(echo "$PKG_NAME" | tr '.' '/')
+          mkdir -p "app/src/main/java/$JAVA_PATH"
 
           cat > settings.gradle << 'EOF'
           pluginManagement {
@@ -60,14 +64,14 @@ jobs:
           org.gradle.jvmargs=-Xmx1536m
           EOF
 
-          cat > app/build.gradle << 'EOF'
+          cat > app/build.gradle << EOF
           plugins { id 'com.android.application' }
 
           android {
-              namespace 'com.toolnova.myapp'
+              namespace '$PKG_NAME'
               compileSdk 33
               defaultConfig {
-                  applicationId 'com.toolnova.myapp'
+                  applicationId '$PKG_NAME'
                   minSdk 21
                   targetSdk 33
                   versionCode 1
@@ -85,13 +89,13 @@ jobs:
           }
           EOF
 
-          cat > app/src/main/AndroidManifest.xml << 'EOF'
+          cat > app/src/main/AndroidManifest.xml << EOF
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
               <application
                   android:allowBackup="true"
-                  android:label="MyApp"
+                  android:label="$APP_NAME"
                   android:theme="@style/Theme.AppCompat.NoActionBar">
                   <activity android:name=".MainActivity" android:exported="true">
                       <intent-filter>
@@ -103,8 +107,8 @@ jobs:
           </manifest>
           EOF
 
-          cat > app/src/main/java/com/toolnova/myapp/MainActivity.java << 'EOF'
-          package com.toolnova.myapp;
+          cat > "app/src/main/java/$JAVA_PATH/MainActivity.java" << EOF
+          package $PKG_NAME;
 
           import android.annotation.SuppressLint;
           import android.content.Intent;
@@ -115,16 +119,6 @@ jobs:
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
           import android.webkit.WebSettings;
-          import android.webkit.JavascriptInterface;
-          import android.content.ContentValues;
-          import android.os.Build;
-          import android.os.Environment;
-          import android.provider.MediaStore;
-          import android.util.Base64;
-          import android.widget.Toast;
-          import java.io.File;
-          import java.io.FileOutputStream;
-          import java.io.OutputStream;
           import androidx.appcompat.app.AppCompatActivity;
 
           public class MainActivity extends AppCompatActivity {
@@ -144,20 +138,7 @@ jobs:
                   s.setAllowContentAccess(true);
                   s.setAllowFileAccessFromFileURLs(true);
                   s.setAllowUniversalAccessFromFileURLs(true);
-                  w.addJavascriptInterface(new Saver(), "TNSave");
-                  w.setWebViewClient(new WebViewClient() {
-                      @Override
-                      public boolean shouldOverrideUrlLoading(WebView v, String url) {
-                          if (url.startsWith("file:")) return false;
-                          openOutside(url);
-                          return true;
-                      }
-                      @Override
-                      public void onPageFinished(WebView v, String url) {
-                          v.evaluateJavascript(HOOK, null);
-                      }
-                  });
-                  w.setDownloadListener((url, ua, cd, mime, len) -> { if (url.startsWith("http")) openOutside(url); });
+                  w.setWebViewClient(new WebViewClient());
 
                   w.setWebChromeClient(new WebChromeClient() {
                       @Override
@@ -181,70 +162,6 @@ jobs:
 
                   w.loadUrl("file:///android_asset/index.html");
                   setContentView(w);
-              }
-
-              private static final String HOOK =
-                  "(function(){if(window.__tn)return;window.__tn=1;" +
-                  "function save(a){var n=a.getAttribute('download')||'toolnova-file',x=new XMLHttpRequest();" +
-                  "x.open('GET',a.href);x.responseType='blob';x.onload=function(){var b=x.response,p=0,id=String(Date.now());" +
-                  "if(!TNSave.start(id,n,b.type||'application/octet-stream'))return;" +
-                  "(function next(){if(p>=b.size){TNSave.end(id);return;}var r=new FileReader();" +
-                  "r.onload=function(){TNSave.add(id,r.result.split(',')[1]);p+=524288;next();};" +
-                  "r.readAsDataURL(b.slice(p,p+524288));})();};x.send();}" +
-                  "function ok(a){return a&&/^(blob:|data:)/.test(a.href);}" +
-                  "var c=HTMLAnchorElement.prototype.click;" +
-                  "HTMLAnchorElement.prototype.click=function(){if(ok(this))save(this);else c.call(this);};" +
-                  "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');" +
-                  "if(ok(a)){e.preventDefault();save(a);}},true);})()";
-
-              private void openOutside(String url) {
-                  try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
-                  catch (Exception e) { toast("লিংক খোলা গেল না"); }
-              }
-
-              private void toast(String m) {
-                  runOnUiThread(() -> Toast.makeText(this, m, Toast.LENGTH_LONG).show());
-              }
-
-              private class Saver {
-                  private final java.util.Map<String, OutputStream> open = new java.util.HashMap<>();
-
-                  @JavascriptInterface
-                  public synchronized boolean start(String id, String name, String mime) {
-                      try {
-                          String safe = name.replaceAll("[\\\\/:*?\"<>|]", "_");
-                          OutputStream o;
-                          if (Build.VERSION.SDK_INT >= 29) {
-                              ContentValues v = new ContentValues();
-                              v.put(MediaStore.MediaColumns.DISPLAY_NAME, safe);
-                              v.put(MediaStore.MediaColumns.MIME_TYPE, mime);
-                              v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
-                              o = getContentResolver().openOutputStream(
-                                  getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v));
-                          } else {
-                              o = new FileOutputStream(new File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), safe));
-                          }
-                          open.put(id, o);
-                          toast("সেভ হচ্ছে: " + safe);
-                          return true;
-                      } catch (Exception e) { toast("সেভ করা গেল না"); return false; }
-                  }
-
-                  @JavascriptInterface
-                  public synchronized void add(String id, String b64) {
-                      try { open.get(id).write(Base64.decode(b64, Base64.DEFAULT)); }
-                      catch (Exception e) { open.remove(id); toast("সেভ করা গেল না"); }
-                  }
-
-                  @JavascriptInterface
-                  public synchronized void end(String id) {
-                      try {
-                          OutputStream o = open.remove(id);
-                          if (o == null) return;
-                          o.close();
-                          toast("Downloads ফোল্ডারে সেভ হয়েছে");
-                      } catch (Exception e) { toast("সেভ করা গেল না"); }
-                  }
               }
 
               @Override
@@ -271,14 +188,18 @@ jobs:
           }
           EOF
 
-          cp ToolNova.html app/src/main/assets/index.html
+          if [ -f "app-source.zip" ]; then
+            unzip -o app-source.zip -d app/src/main/assets/
+          elif [ -f "index.html" ]; then
+            cp index.html app/src/main/assets/index.html
+          fi
 
           cat > local.properties << EOF
           sdk.dir=$ANDROID_HOME
           EOF
 
       - name: Build APK
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: gradle assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
