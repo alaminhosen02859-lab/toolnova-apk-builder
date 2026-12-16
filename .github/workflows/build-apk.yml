@@ -18,6 +18,9 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Create Android project files
         run: |
           mkdir -p app/src/main/assets
@@ -114,9 +117,6 @@ jobs:
           EOF
 
           echo '<!DOCTYPE html><html><body><h1>Hello from ToolNova APK!</h1></body></html>' > app/src/main/assets/index.html
-
-      - name: Setup Gradle wrapper
-        run: gradle wrapper --gradle-version 8.2.2
 
       - name: Build APK
         run: gradle assembleDebug
