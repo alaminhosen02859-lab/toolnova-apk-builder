@@ -526,53 +526,93 @@ body.light .p2Note{color:#92400e}body.light .p2Er{color:#9f1239}body.light .p2Ok
 </section>
 
 <section class="view" id="v-builder" hidden>
-  <div class="pageTop"><button class="backBtn" type="button" id="builderBack" aria-label="হোমে ফিরে যান">‹</button><span class="pageIco"><svg class="pic" viewBox="0 0 64 64"><use href="#pi-apk"/></svg></span><div><b>HTML To APK</b><small>Android App Builder Studio</small></div><span class="pageTopTag">BUILDER</span></div>
-  <div id="builderForm" class="card formCard">
-   <div class="sectionTitle"><span class="sectionIcon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0M19 4v4M17 6h4"/></svg></span><div><b>১. অ্যাপের তথ্য</b><small>আপনার Android অ্যাপের পরিচিতি সেট করুন</small></div></div>
-   <label for="name">অ্যাপের নাম (App Name)</label><input id="name" placeholder="যেমন: My Web App">
-   <label for="pkg">প্যাকেজ নাম</label><input id="pkg" placeholder="com.alamin.app" autocapitalize="none" value="com.alamin.app">
-   <div class="row"><div><label for="vn">ভার্সন নাম</label><input id="vn" value="1.0"></div><div><label for="vc">ভার্সন কোড</label><input id="vc" type="number" min="1" value="1"></div></div>
+  <div class="pageTop">
+    <button class="backBtn" type="button" id="builderBack" aria-label="ফিরে যান">‹</button>
+    <div>
+      <b>HTML To APK</b>
+      <small>Android App Builder Studio</small>
+    </div>
+    <span class="pageTopTag">BUILDER</span>
   </div>
-  <div class="card formCard">
-   <div class="sectionTitle"><span class="sectionIcon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h3"/></svg></span><div><b>স্টার্টার টেমপ্লেট</b><small>এক ট্যাপে প্রস্তুত HTML ডিজাইন ব্যবহার করুন</small></div></div>
-   <div class="row"><button class="btn ghost" type="button" data-template="portfolio">👤 Portfolio</button><button class="btn ghost" type="button" data-template="business">✧ Business</button><button class="btn ghost" type="button" data-template="blank">＋ Blank</button></div>
-   <p class="hint">টেমপ্লেট বাছলে HTML কোড এডিটরে বসবে; চাইলে পরে নিজের মতো পরিবর্তন করুন।</p>
+
+  <div class="card">
+    <div class="sectionTitle">
+      <span class="sectionIcon">📱</span>
+      <div><b>১. অ্যাপের নাম</b><small>আপনার Android অ্যাপের নাম লিখুন</small></div>
+    </div>
+    <label for="apkAppName">অ্যাপের নাম (App Name)</label>
+    <input id="apkAppName" type="text" placeholder="যেমন: My Web App" autocomplete="off">
   </div>
-  <div class="card formCard">
-   <div class="sectionTitle"><span class="sectionIcon"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/></svg></span><div><b>২. Website Source নির্বাচন করুন</b><small>HTML কোড, ZIP ফাইল অথবা URL</small></div></div>
-   <div class="seg"><button class="on" data-src="code">HTML কোড</button><button data-src="file">HTML / ZIP</button><button data-src="url">URL</button></div>
-   <div id="s-code"><textarea id="code" placeholder="এখানে HTML কোড পেস্ট করুন" style="margin-top:10px"></textarea></div>
-   <div id="s-file" hidden style="margin-top:10px"><input type="file" id="file" accept=".html,.htm,.zip"><p class="hint" id="fh">ZIP দিলে index.html সহ সব ফাইল অ্যাপে যাবে (অফলাইনে চলবে)।</p></div>
-   <div id="s-url" hidden style="margin-top:10px"><input id="url" placeholder="https://example.com" autocapitalize="none"></div>
+
+  <div class="card">
+    <div class="sectionTitle">
+      <span class="sectionIcon">🖼️</span>
+      <div><b>২. অ্যাপ লোগো</b><small>আইকন আপলোড করুন (PNG / JPG)</small></div>
+    </div>
+    <label for="apkLogo">অ্যাপ আইকন</label>
+    <input id="apkLogo" type="file" accept="image/png,image/jpeg">
+    <div id="apkLogoPreview" class="ico" hidden>
+      <img id="apkLogoImg" alt="Logo preview">
+      <span id="apkLogoName" class="hint"></span>
+    </div>
+    <p class="hint">না দিলে অ্যাপের নামের প্রথম অক্ষর দিয়ে আইকন তৈরি হবে।</p>
   </div>
-  <div class="card formCard">
-   <div class="sectionTitle"><span class="sectionIcon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M8 12h8M8 16h5"/></svg></span><div><b>৩. অ্যাপ কাস্টমাইজেশন</b><small>আইকন, স্ক্রিন এবং প্রয়োজনীয় পারমিশন</small></div></div>
-   <label>অ্যাপ আইকন আপলোড করুন</label>
-   <div class="ico"><img id="ipv" alt="আইকন প্রিভিউ"><input type="file" id="icon" accept="image/png,image/jpeg"></div>
-   <p class="hint">না দিলে নামের প্রথম অক্ষর দিয়ে আইকন হবে। সব সাইজ নিজে তৈরি হবে।</p>
-   <div class="row"><div><label for="ori">স্ক্রিন অরিয়েন্টেশন</label><select id="ori"><option value="unspecified">অটো</option><option value="portrait">পোর্ট্রেট</option><option value="landscape">ল্যান্ডস্কেপ</option></select></div>
-   <div><label for="sbc">স্ট্যাটাস বারের রং</label><input id="sbc" type="color" value="#0a0d1c" style="height:46px;padding:4px"></div></div>
-   <label>পারমিশন</label>
-   <div class="chk" id="perms">
-    <label><input type="checkbox" value="cam">ক্যামেরা</label><label><input type="checkbox" value="mic">মাইক</label><label><input type="checkbox" value="loc">লোকেশন</label><label><input type="checkbox" value="vib">ভাইব্রেশন</label><label><input type="checkbox" value="notif">নোটিফিকেশন</label>
-   </div>
-   <label style="margin-top:14px"><span class="chk" style="display:inline-flex"><span style="display:contents"></span></span></label>
-   <div class="chk"><label><input type="checkbox" id="full">ফুলস্ক্রিন</label><label><input type="checkbox" id="keepAwake">স্ক্রিন চালু রাখুন</label></div>
-   <label for="ua">WebView User-Agent</label><select id="ua"><option value="default">ডিফল্ট Android</option><option value="mobile">Mobile Chrome</option><option value="desktop">Desktop Chrome</option></select>
-   <label for="dlMode">ডাউনলোড সেটিংস</label><select id="dlMode"><option value="system">System Download Manager</option><option value="external">External Browser</option></select>
-   <p class="hint">ফাইল ডাউনলোড Android-এর Download Manager দিয়ে হবে। Android 10+ এ সাধারণ ডাউনলোডের জন্য আলাদা storage permission প্রয়োজন হয় না।</p>
+
+  <div class="card">
+    <div class="sectionTitle">
+      <span class="sectionIcon">🛠️</span>
+      <div><b>৩. Website Source নির্বাচন করুন</b><small>HTML কোড, ZIP ফাইল অথবা URL</small></div>
+    </div>
+    <div class="seg" id="apkSrcSeg">
+      <button type="button" class="on" data-src="html" onclick="apkSetSrc('html')">📄 HTML কোড</button>
+      <button type="button" data-src="zip" onclick="apkSetSrc('zip')">📁 HTML / ZIP</button>
+      <button type="button" data-src="url" onclick="apkSetSrc('url')">🌐 URL</button>
+    </div>
+
+    <div id="apkPaneHtml" style="margin-top:12px">
+      <label for="apkHtmlCode">HTML কোড</label>
+      <textarea id="apkHtmlCode" placeholder="এখানে HTML কোড পেস্ট করুন"></textarea>
+      <p class="hint">আপনার সম্পূর্ণ HTML কোড এখানে Paste করুন।</p>
+    </div>
+
+    <div id="apkPaneZip" style="margin-top:12px" hidden>
+      <label for="apkZipFile">ZIP ফাইল</label>
+      <input id="apkZipFile" type="file" accept=".zip,application/zip">
+      <p class="hint">HTML সহ সম্পূর্ণ ওয়েবসাইটের ZIP ফাইল দিন।</p>
+    </div>
+
+    <div id="apkPaneUrl" style="margin-top:12px" hidden>
+      <label for="apkUrl">Website URL</label>
+      <input id="apkUrl" type="url" placeholder="https://example.com" autocomplete="off">
+      <p class="hint">লাইভ ওয়েবসাইটের ঠিকানা দিন।</p>
+    </div>
   </div>
-  <button class="btn makeBtn" id="make"><svg class="mkI" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>ANDROID APK PROJECT তৈরি করুন<svg class="mkI" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <div class="installGuide"><h3>📲 সরাসরি APK পাওয়ার নিয়ম</h3><ol><li>প্রজেক্ট তৈরি করে Android Project ZIP ডাউনলোড করুন।</li><li>ZIP আনজিপ করে সব ফাইলসহ (লুকানো <code>.github</code> ফোল্ডারটিও) GitHub repository-তে আপলোড করুন।</li><li>GitHub-এর Actions ট্যাবে স্বয়ংক্রিয় Build শেষ হওয়া পর্যন্ত অপেক্ষা করুন।</li><li>Actions-এর workflow run অথবা Releases থেকে তৈরি APK ডাউনলোড করুন।</li></ol><p class="hint">APK তৈরি হয় GitHub Actions-এ; এই HTML পেজ একা ফোনে APK compile করতে পারে না।</p></div>
-  <div class="poweredBy">POWERED BY TOOLNOVA ✦</div>
-  <div class="card" id="result" hidden style="margin-top:14px">
-   <h2>Android Project প্রস্তুত</h2>
-   <p>এখন ZIP ডাউনলোড করে GitHub-এ আপলোড করুন। Actions স্বয়ংক্রিয়ভাবে APK build করে Releases-এ প্রকাশ করবে।</p>
-   <button class="btn" id="dl">Android Project ZIP ডাউনলোড করুন</button>
-   <p style="margin-bottom:0"><b>APK কোথা থেকে পাবেন?</b></p>
-   <ol><li>GitHub repository খুলুন → Actions।</li><li>সর্বশেষ “Build APK” workflow সফল হলে run খুলুন।</li><li>APK Artifacts থেকেও পাবেন; Releases-এ APK ফাইলও যুক্ত হবে।</li></ol>
+
+  <button id="apkCreateBtn" class="btn makeBtn" type="button" onclick="apkCreate()">
+    <span>⚡</span> CREATE ANDROID APK <span>→</span>
+  </button>
+
+  <div id="apkStatusCard" class="card" style="display:none;margin-top:14px">
+    <div id="apkLoadingBox">
+      <p style="margin:0 0 10px"><b id="apkStatusText">বিল্ড প্রস্তুত হচ্ছে...</b></p>
+      <div class="p2Bar"><i id="apkBar" style="width:10%"></i></div>
+      <p id="apkStepText" class="hint" style="margin-top:10px">অপেক্ষা করুন, ২-৫ মিনিট সময় লাগতে পারে...</p>
+    </div>
+
+    <div id="apkResultBox" hidden>
+      <div class="p2Ok">
+        <div>
+          <b id="apkResultTitle">✅ APK সফলভাবে তৈরি হয়েছে!</b>
+          <small id="apkResultName"></small>
+        </div>
+      </div>
+      <div class="p2Row">
+        <button class="btn" type="button" onclick="apkDownloadFinal()">⬇️ DOWNLOAD APK</button>
+        <button class="btn ghost" type="button" onclick="apkReset()">🔄 নতুন করে বানান</button>
+      </div>
+    </div>
   </div>
- </section>
+</section>
 
  <section class="view" id="v-tools" hidden><div class="nvTop"><button class="nvIb" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h2>সব টুলস</h2></div><div class="toolGrid">
  <button class="toolTile" type="button" data-home-action="builder"><span class="tileText"><b>HTML To APK</b><small>ওয়েবসাইট থেকে Android App</small></span><span class="tileArrow">↗</span></button>
@@ -690,28 +730,9 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],V=s
 const enc=s=>new TextEncoder().encode(s),dec=b=>new TextDecoder().decode(b);
 const st={g(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-let user=st.g('an_sess',null),mode='in',src='code',fileData=null,iconImg=null,lastZip=null,lastName='project';
+let user=st.g('an_sess',null),mode='in';
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2800)}
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
-
-/* ZIP writer (stored) and reader */
-const T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
-const crc=u=>{let c=-1;for(const b of u)c=T[(c^b)&255]^(c>>>8);return(c^-1)>>>0};
-function zip(files){const ch=[],cd=[];let off=0;const ks=Object.keys(files);
- for(const n of ks){const d=files[n],nb=enc(n),c=crc(d);
-  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nb.length,true);
-  ch.push(new Uint8Array(h.buffer),nb,d);
-  const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x800,true);e.setUint16(14,0x21,true);e.setUint32(16,c,true);e.setUint32(20,d.length,true);e.setUint32(24,d.length,true);e.setUint16(28,nb.length,true);e.setUint32(42,off,true);
-  cd.push(new Uint8Array(e.buffer),nb);off+=30+nb.length+d.length}
- const cs=cd.reduce((a,x)=>a+x.length,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,ks.length,true);z.setUint16(10,ks.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);
- return new Blob([...ch,...cd,new Uint8Array(z.buffer)],{type:'application/zip'})}
-async function unzip(buf){const d=new DataView(buf),u=new Uint8Array(buf);let p=buf.byteLength-22;while(p>=0&&d.getUint32(p,true)!=0x06054b50)p--;if(p<0)throw 0;
- const n=d.getUint16(p+10,true);let o=d.getUint32(p+16,true);const out={};
- for(let i=0;i<n;i++){const m=d.getUint16(o+10,true),cs=d.getUint32(o+20,true),nl=d.getUint16(o+28,true),el=d.getUint16(o+30,true),cl=d.getUint16(o+32,true),lo=d.getUint32(o+42,true),name=dec(u.subarray(o+46,o+46+nl));o+=46+nl+el+cl;
-  if(name.endsWith('/')||name.startsWith('__MACOSX'))continue;
-  const s=lo+30+d.getUint16(lo+26,true)+d.getUint16(lo+28,true),raw=u.subarray(s,s+cs);
-  out[name]=m==0?raw:new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
- return out}
 
 /* Auth and navigation */
 function show(){$('#auth').hidden=!!user;$('#app').hidden=!user;$('#nav').hidden=!user;document.body.classList.toggle('authing',!user);if(user){$('#pn').value=user.name;$('#pe').value=user.email;tab('build')}else aShow('in')}
@@ -760,108 +781,6 @@ $('#ps').onclick=()=>{const n=V('#pn').trim();if(!n)return toast('নাম ল�
 $('#lo').onclick=()=>{user=null;try{localStorage.removeItem('an_sess')}catch(e){}show()};
 $('#del').onclick=()=>{if($('#del').dataset.s!='1'){$('#del').dataset.s='1';$('#del').textContent='আবার চাপ দিলে অ্যাকাউন্ট মুছে যাবে';return}
  const us=st.g('an_users',{});delete us[user.email];st.s('an_users',us);$('#del').dataset.s='';$('#del').textContent='অ্যাকাউন্ট মুছুন';$('#lo').onclick()};
-
-/* Starter templates */
-const starterTemplates={
- portfolio:`<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Portfolio</title><style>*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#090d20;color:#f7f4ff}main{max-width:760px;margin:auto;padding:28px 20px}.hero{padding:55px 24px;border-radius:28px;background:linear-gradient(135deg,var(--cy),var(--vi),var(--pk))}h1{font-size:38px;margin:0}p{line-height:1.7;color:#d9d7f7}.card{padding:20px;margin:16px 0;border:1px solid #39385f;border-radius:20px;background:#151936}a{color:color-mix(in srgb,var(--cy) 55%,#fff)}</style></head><body><main><section class="hero"><small>HELLO, I'M</small><h1>Your Name</h1><p>Designer • Developer • Creator</p></section><section class="card"><h2>About Me</h2><p>আপনার পরিচিতি এখানে লিখুন।</p></section><section class="card"><h2>My Projects</h2><p>আপনার কাজ ও প্রজেক্ট যোগ করুন।</p></section><section class="card"><h2>Contact</h2><p><a href="mailto:hello@example.com">hello@example.com</a></p></section></main></body></html>`,
- business:`<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Business</title><style>*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#f4f7fb;color:#172033}.top{padding:65px 22px;text-align:center;color:white;background:linear-gradient(135deg,#0f766e,#2563eb)}main{max-width:760px;margin:auto;padding:20px}.btn{display:inline-block;padding:12px 20px;border-radius:30px;background:#fff;color:#174ea6;text-decoration:none;font-weight:bold}.box{padding:22px;margin:14px 0;border-radius:18px;background:white;box-shadow:0 8px 25px #10204012}p{line-height:1.7;color:#596579}</style></head><body><header class="top"><h1>Your Business</h1><p style="color:#e6f5ff">আপনার সেবার সুন্দর পরিচিতি</p><a class="btn" href="mailto:hello@example.com">যোগাযোগ করুন</a></header><main><section class="box"><h2>আমাদের সম্পর্কে</h2><p>আপনার ব্যবসার বিবরণ এখানে লিখুন।</p></section><section class="box"><h2>আমাদের সেবা</h2><p>আপনার পণ্য বা সেবার তালিকা যোগ করুন।</p></section><section class="box"><h2>যোগাযোগ</h2><p>ফোন, ইমেইল ও ঠিকানা লিখুন।</p></section></main></body></html>`,
- blank:`<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My App</title></head><body><h1>আমার অ্যাপ</h1><p>এখান থেকে শুরু করুন।</p></body></html>`
-};
-$$('[data-template]').forEach(b=>b.onclick=()=>{src='code';$$('[data-src]').forEach(x=>x.classList.toggle('on',x.dataset.src==='code'));['code','file','url'].forEach(k=>$('#s-'+k).hidden=k!=='code');$('#code').value=starterTemplates[b.dataset.template];toast('টেমপ্লেট এডিটরে যোগ হয়েছে')});
-
-/* Source and icon inputs */
-$$('[data-src]').forEach(b=>b.onclick=()=>{src=b.dataset.src;$$('[data-src]').forEach(x=>x.classList.toggle('on',x==b));['code','file','url'].forEach(k=>$('#s-'+k).hidden=k!=src)});
-$('#file').onchange=async e=>{const f=e.target.files[0];fileData=null;if(!f)return;
- try{const buf=await f.arrayBuffer();let m;
-  if(/\.zip$/i.test(f.name)){m=await unzip(buf);if(!m['index.html']){const k=Object.keys(m).filter(x=>/(^|\/)index\.html$/.test(x)).sort((a,b)=>a.length-b.length)[0];if(!k)throw 1;const pre=k.slice(0,-10),r={};for(const x in m)if(x.startsWith(pre))r[x.slice(pre.length)]=m[x];m=r}}
-  else m={'index.html':new Uint8Array(buf)};
-  fileData=m;$('#fh').textContent=f.name+' — '+Object.keys(m).length+'টি ফাইল';
- }catch(x){$('#fh').textContent='ফাইল পড়া যায়নি। ZIP-এ index.html থাকতে হবে।'}};
-$('#icon').onchange=e=>{const f=e.target.files[0];iconImg=null;$('#ipv').removeAttribute('src');if(!f)return;const i=new Image();i.onload=()=>{iconImg=i;$('#ipv').src=i.src};i.src=URL.createObjectURL(f)};
-
-/* Android project */
-async function icons(letter){const out={};for(const[d,s]of[['mdpi',48],['hdpi',72],['xhdpi',96],['xxhdpi',144],['xxxhdpi',192]]){const c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');
- if(iconImg)x.drawImage(iconImg,0,0,s,s);else{const g=x.createLinearGradient(0,0,s,s);g.addColorStop(0,'#7c3aed');g.addColorStop(1,'#ec4899');x.fillStyle=g;x.fillRect(0,0,s,s);x.fillStyle='#fff';x.font='700 '+Math.round(s*.55)+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(letter,s/2,s/2)}
- const b=await new Promise(r=>c.toBlob(r,'image/png'));out['app/src/main/res/mipmap-'+d+'/ic_launcher.png']=new Uint8Array(await b.arrayBuffer())}return out}
-const PM={cam:['CAMERA'],mic:['RECORD_AUDIO','MODIFY_AUDIO_SETTINGS'],loc:['ACCESS_FINE_LOCATION','ACCESS_COARSE_LOCATION'],vib:['VIBRATE'],notif:['POST_NOTIFICATIONS']};
-$('#make').onclick=async()=>{
- const name=V('#name').trim(),pkg=V('#pkg').trim(),vn=V('#vn').replace(/['"\\]/g,'')||'1.0',vc=Math.max(1,parseInt(V('#vc'))||1);
- {const _e=window.tnApk.chk(name,pkg);if(_e)return toast(_e)}
- let www={},url='';
- if(src=='url'){url=V('#url').trim();if(!/^https?:\/\/\S+$/.test(url))return toast('https:// সহ সঠিক URL দিন')}
- else if(src=='code'){const c=V('#code');if(!c.trim())return toast('HTML কোড দিন');www['index.html']=enc(c)}
- else{if(!fileData)return toast('HTML বা ZIP ফাইল বাছুন');www=fileData}
- const sel=$$('#perms input:checked').map(i=>i.value),perms=['INTERNET'].concat(...sel.map(k=>PM[k]));
- const rt=[].concat(...sel.filter(k=>k!='vib').map(k=>PM[k].filter(p=>p!='MODIFY_AUDIO_SETTINGS')));
- const full=$('#full').checked,keepAwake=$('#keepAwake').checked,ori=V('#ori'),sbc=V('#sbc'),ua=V('#ua'),dlMode=V('#dlMode');
- $('#make').disabled=true;$('#progress').classList.add('on');$('#progress span').style.width='12%';
- try{
- const F={};
- F['settings.gradle']="pluginManagement{repositories{google();mavenCentral();gradlePluginPortal()}}\ndependencyResolutionManagement{repositories{google();mavenCentral()}}\nrootProject.name='ToolNova'\ninclude ':app'\n";
- F['build.gradle']="plugins{id 'com.android.application' version '8.2.2' apply false}\n";
- F['gradle.properties']="org.gradle.jvmargs=-Xmx2g\nandroid.useAndroidX=false\n";
- F['app/build.gradle']=`plugins{id 'com.android.application'}
-android{
- namespace '${pkg}'
- compileSdk 34
- defaultConfig{applicationId '${pkg}'
- minSdk 21
- targetSdk 34
- versionCode ${vc}
- versionName '${vn}'}
- signingConfigs { release {
-  if (System.getenv('ANDROID_KEYSTORE_FILE')) {
-   storeFile file(System.getenv('ANDROID_KEYSTORE_FILE'))
-   storePassword System.getenv('ANDROID_STORE_PASSWORD')
-   keyAlias System.getenv('ANDROID_KEY_ALIAS')
-   keyPassword System.getenv('ANDROID_KEY_PASSWORD')
-  }
- }}
- buildTypes { release {
-  minifyEnabled false
-  if (System.getenv('ANDROID_KEYSTORE_FILE')) signingConfig signingConfigs.release
- }}
- compileOptions{sourceCompatibility JavaVersion.VERSION_17
- targetCompatibility JavaVersion.VERSION_17}
-}
-`;
- F['.github/workflows/build.yml']="name: Build APK and AAB\non:\n  push:\n    branches: [ main, master ]\n  workflow_dispatch:\npermissions:\n  contents: write\njobs:\n  build:\n    runs-on: ubuntu-latest\n    env:\n      HAS_SIGNING_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}\n    steps:\n      - name: Checkout project\n        uses: actions/checkout@v4\n      - name: Set up Java 17\n        uses: actions/setup-java@v4\n        with:\n          distribution: temurin\n          java-version: 17\n      - name: Set up Android SDK\n        uses: android-actions/setup-android@v3\n      - name: Install Android SDK 34\n        run: sdkmanager \"platforms;android-34\" \"build-tools;34.0.0\"\n      - name: Set up Gradle\n        uses: gradle/actions/setup-gradle@v4\n        with:\n          gradle-version: 8.5\n      - name: Prepare release signing (optional)\n        if: env.HAS_SIGNING_KEY == 'true'\n        env:\n          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}\n        run: |\n          echo \"$KEYSTORE_B64\" | base64 --decode > \"$RUNNER_TEMP/release-key.jks\"\n          echo \"ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/release-key.jks\" >> \"$GITHUB_ENV\"\n          echo \"ANDROID_STORE_PASSWORD=${{ secrets.ANDROID_STORE_PASSWORD }}\" >> \"$GITHUB_ENV\"\n          echo \"ANDROID_KEY_ALIAS=${{ secrets.ANDROID_KEY_ALIAS }}\" >> \"$GITHUB_ENV\"\n          echo \"ANDROID_KEY_PASSWORD=${{ secrets.ANDROID_KEY_PASSWORD }}\" >> \"$GITHUB_ENV\"\n      - name: Build signed release APK and AAB\n        if: env.HAS_SIGNING_KEY == 'true'\n        run: gradle --no-daemon assembleRelease bundleRelease\n      - name: Build debug APK and AAB without signing key\n        if: env.HAS_SIGNING_KEY != 'true'\n        run: gradle --no-daemon assembleDebug bundleDebug\n      - name: Upload APK and AAB artifacts\n        uses: actions/upload-artifact@v4\n        with:\n          name: toolnova-apk-aab\n          path: |\n            app/build/outputs/apk/**/*.apk\n            app/build/outputs/bundle/**/*.aab\n          if-no-files-found: error\n          retention-days: 30\n      - name: Publish APK and AAB to GitHub Releases\n        uses: softprops/action-gh-release@v2\n        with:\n          tag_name: toolnova-build-${{ github.run_number }}\n          name: \"ToolNova Build #${{ github.run_number }}\"\n          body: \"APK and AAB build from ToolNova. If signing secrets were configured, this is a signed release; otherwise it is debug-signed for testing.\"\n          files: |\n            app/build/outputs/apk/**/*.apk\n            app/build/outputs/bundle/**/*.aab\n          make_latest: true\n"
- F['README-APK-BUILD.txt']="ToolNova Android project\n\nBUILD APK AND AAB WITH GITHUB ACTIONS\n1. Extract this ZIP and upload every file/folder, including the hidden .github folder, to a GitHub repository.\n2. Open Actions. The workflow builds APK and AAB automatically on push, or use Run workflow.\n3. Download both files from the workflow Artifacts or repository Releases.\n4. Without signing secrets, outputs are debug-signed for testing only.\n\nOPTIONAL SIGNED RELEASE\nIn GitHub repository Settings > Secrets and variables > Actions, add:\n- ANDROID_KEYSTORE_BASE64: base64 text of your own .jks/.keystore file\n- ANDROID_STORE_PASSWORD\n- ANDROID_KEY_ALIAS\n- ANDROID_KEY_PASSWORD\nWhen these four secrets are configured, the workflow creates signed release APK and AAB.\nKeep the keystore and passwords private. Never commit them to the repository.\n\nNOTES\n- The HTML builder creates an Android project ZIP; GitHub Actions compiles it.\n- Android 10+ uses the system Download Manager and scoped storage; broad storage permission is not requested.\n"
- F['app/src/main/AndroidManifest.xml']=`<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n${perms.map(p=>'<uses-permission android:name="android.permission.'+p+'"/>').join('\n')}\n<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>\n<application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:usesCleartextTraffic="true" android:theme="${tnApk.theme()}">\n<activity android:name=".MainActivity" android:exported="true" android:screenOrientation="${ori}" android:configChanges="orientation|screenSize|keyboardHidden">\n<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>\n</activity>\n</application>\n</manifest>\n`;
- F['app/src/main/res/values/strings.xml']=`<resources><string name="app_name">${tnApk.xml(name)}</string></resources>\n`;
- const target=url?url.replace(/[\\"]/g,''):'file:///android_asset/www/index.html';
- F['app/src/main/java/'+pkg.replace(/\./g,'/')+'/MainActivity.java']=`package ${pkg};
-import android.app.Activity;import android.app.DownloadManager;import android.os.Bundle;import android.os.Build;import android.os.Environment;import android.webkit.*;import android.view.WindowManager;import android.widget.TextView;import android.view.ViewGroup;import android.widget.FrameLayout;import android.widget.ProgressBar;import android.content.Intent;import android.net.Uri;import android.graphics.Color;
-public class MainActivity extends Activity{
-WebView w;ValueCallback<Uri[]> fc;ProgressBar progress;FrameLayout root;
-@Override protected void onCreate(Bundle b){super.onCreate(b);
-${full?'getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);\n':''}${keepAwake?'getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);\n':''}getWindow().setStatusBarColor(Color.parseColor("${sbc}"));
-if(Build.VERSION.SDK_INT>=23){java.util.ArrayList<String> ask=new java.util.ArrayList<>();${rt.map(p=>'if(checkSelfPermission("android.permission.'+p+'")!=0)ask.add("android.permission.'+p+'");').join('') }if(Build.VERSION.SDK_INT<=28&&checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE")!=0)ask.add("android.permission.WRITE_EXTERNAL_STORAGE");if(!ask.isEmpty())requestPermissions(ask.toArray(new String[0]),1);}root=new FrameLayout(this);w=new WebView(this);root.addView(w,new FrameLayout.LayoutParams(-1,-1));progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);FrameLayout.LayoutParams pp=new FrameLayout.LayoutParams(-1,7);pp.gravity=android.view.Gravity.TOP;root.addView(progress,pp);
-TextView loading=new TextView(this);loading.setText("✦  ${tnApk.sp().t}\\n\\nঅ্যাপ লোড হচ্ছে  1%");loading.setTextColor(Color.parseColor("${tnApk.sp().fg}"));loading.setTextSize(19);loading.setGravity(android.view.Gravity.CENTER);loading.setBackgroundColor(Color.parseColor("${tnApk.sp().bg}"));root.addView(loading,new FrameLayout.LayoutParams(-1,-1));setContentView(root);
-WebSettings s=w.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(true);s.setMediaPlaybackRequiresUserGesture(false);
-${ua==='desktop'?'s.setUserAgentString(s.getUserAgentString().replace("Mobile","").replace("Android","X11; Linux x86_64"));':ua==='mobile'?'s.setUserAgentString("Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36");':''}
-w.setWebViewClient(new WebViewClient(){public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){String u=r.getUrl().toString();if(u.startsWith("file:")||${url?'u.startsWith("http")':'false'})return false;try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(u)));}catch(Exception e){}return true;}
-public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){if(r.isForMainFrame()&&Build.VERSION.SDK_INT>=23){String page="<meta name='viewport' content='width=device-width,initial-scale=1'><body style='margin:0;background:#0a0d1c;color:white;font:16px sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center'><div><h2>ইন্টারনেট সংযোগ নেই</h2><p>সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</p><button onclick='location.reload()' style='padding:12px 20px;border:0;border-radius:10px'>আবার চেষ্টা করুন</button></div></body>";v.loadDataWithBaseURL(null,page,"text/html","UTF-8",null);}}});
-w.setWebChromeClient(new WebChromeClient(){
-public void onProgressChanged(WebView v,int p){progress.setProgress(p);progress.setVisibility(p>=100?ViewGroup.GONE:ViewGroup.VISIBLE);loading.setText("✦  ${tnApk.sp().t}\\n\\nঅ্যাপ লোড হচ্ছে  "+Math.max(1,p)+"%");if(p>=100)loading.setVisibility(ViewGroup.GONE);}
-public void onPermissionRequest(final PermissionRequest r){runOnUiThread(new Runnable(){public void run(){boolean ok=true;if(Build.VERSION.SDK_INT>=23){for(String x:r.getResources()){if(x.equals(PermissionRequest.RESOURCE_VIDEO_CAPTURE)&&checkSelfPermission("android.permission.CAMERA")!=0)ok=false;if(x.equals(PermissionRequest.RESOURCE_AUDIO_CAPTURE)&&checkSelfPermission("android.permission.RECORD_AUDIO")!=0)ok=false;}}if(ok)r.grant(r.getResources());else r.deny();}});}
-public void onGeolocationPermissionsShowPrompt(String o,GeolocationPermissions.Callback c){boolean ok=Build.VERSION.SDK_INT<23||(checkSelfPermission("android.permission.ACCESS_FINE_LOCATION")==0||checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION")==0);c.invoke(o,ok,false);}
-public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams p){if(fc!=null)fc.onReceiveValue(null);fc=cb;try{startActivityForResult(p.createIntent(),2);}catch(Exception e){fc=null;return false;}return true;}});
-w.setDownloadListener(new DownloadListener(){public void onDownloadStart(String u,String agent,String cd,String m,long l){try{${dlMode==='external'?'startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(u)));':'DownloadManager.Request q=new DownloadManager.Request(Uri.parse(u));q.setMimeType(m);String ck=CookieManager.getInstance().getCookie(u);if(ck!=null)q.addRequestHeader("cookie",ck);q.setTitle(URLUtil.guessFileName(u,cd,m));q.setDescription("Downloading file");q.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);q.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS,URLUtil.guessFileName(u,cd,m));((DownloadManager)getSystemService(DOWNLOAD_SERVICE)).enqueue(q);'} }catch(Exception e){}}});
-w.loadUrl("${target}");}
-@Override protected void onActivityResult(int rq,int rs,Intent d){if(rq==2&&fc!=null){fc.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(rs,d));fc=null;}}
-@Override public void onBackPressed(){if(w.canGoBack())w.goBack();else super.onBackPressed();}
-}
-`;
- if(!url)for(const k in www)F['app/src/main/assets/www/'+k]=www[k];
- for(const k in F)if(typeof F[k]=='string')F[k]=enc(F[k]);
- Object.assign(F,await icons((name[0]||'A').toUpperCase()));
- $('#progress span').style.width='88%';lastZip=zip(F);window.tnApk.done(F);lastName=name.replace(/[^\w\u0980-\u09FF-]+/g,'_')||'project';
- const h=st.g('an_hist',[]);h.unshift({n:name,p:pkg,v:vn,t:Date.now()});st.s('an_hist',h.slice(0,30));
- $('#result').hidden=false;$('#result').scrollIntoView({behavior:'smooth'});toast('Android প্রজেক্ট তৈরি হয়েছে — GitHub Actions APK build করবে')
- }catch(e){toast('তৈরি করা যায়নি, ইনপুট আবার দেখুন')}
- $('#make').disabled=false;$('#progress span').style.width='100%';setTimeout(()=>$('#progress').classList.remove('on'),350)};
-$('#dl').onclick=()=>{if(!lastZip)return toast('আগে Android প্রজেক্ট তৈরি করুন');const u=URL.createObjectURL(lastZip),a=document.createElement('a');a.href=u;a.download=lastName+'-android-project.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);toast('Android Project ZIP ডাউনলোড শুরু হয়েছে')};
 
 /* History */
 function hist(){const h=st.g('an_hist',[]),box=$('#hl');box.textContent='';
@@ -1292,25 +1211,7 @@ function md(t,B){
   if(/^>\s?/.test(ln)){const a=[];while(i<L.length&&/^>\s?/.test(L[i]))a.push(L[i++].replace(/^>\s?/,''));o.push('<blockquote>'+a.map(inl).join('<br>')+'</blockquote>');continue}
   const p=[ln];i++;while(i<L.length&&L[i].trim()&&!sp(L[i]))p.push(L[i++]);o.push('<p>'+p.map(inl).join('<br>')+'</p>')}
  return o.join('')}
-/* ---------- APK validation ---------- */
-const JK=new Set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null _'.split(' '));
-function chkPkg(p,B){
- if(!p)return B('Enter a package name, e.g. com.example.app','প্যাকেজ নাম দিন, যেমন com.example.app');
- if(p.length>150)return B('Package name is too long (max 150 characters)','প্যাকেজ নাম অনেক লম্বা (সর্বোচ্চ ১৫০ অক্ষর)');
- if(!/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(p))return B('Use lowercase letters, digits and _ only, at least two parts, each starting with a letter (com.example.app)','শুধু ছোট হাতের অক্ষর, সংখ্যা ও _ ব্যবহার করুন; কমপক্ষে দুই অংশ, প্রতিটি অক্ষর দিয়ে শুরু (com.example.app)');
- const k=p.split('.').find(s=>JK.has(s));
- if(k)return B('"'+k+'" is a Java reserved keyword and cannot be used in a package name','"'+k+'" Java-র reserved keyword, প্যাকেজ নামে ব্যবহার করা যাবে না');
- return ''}
-function chkName(n,B){
- if(!n)return B('Enter the app name','অ্যাপের নাম লিখুন');
- if(n.length>50)return B('App name is too long (max 50 characters)','অ্যাপের নাম অনেক লম্বা (সর্বোচ্চ ৫০ অক্ষর)');
- if(/[\u0000-\u001f\u007f]/.test(n))return B('App name contains invalid control characters','অ্যাপের নামে অবৈধ কন্ট্রোল ক্যারেক্টার আছে');
- return ''}
-function chkVer(v,B){return /^[\w.+\- ]{1,30}$/.test(v)?'':B('Version name may use letters, digits, . + - _ (max 30)','ভার্সন নামে অক্ষর, সংখ্যা ও . + - _ ব্যবহার করুন (সর্বোচ্চ ৩০)')}
-/* Android string resource escaping (aapt2 safe) */
-const xmlRes=s=>String(s).trim().replace(/\s*[\r\n]+\s*/g,' ').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'\\"').replace(/%/g,'\\u0025').replace(/^([@?#])/,'\\$1');
-const jv=s=>String(s).replace(/[\r\n]+/g,' ').replace(/\\/g,'\\\\').replace(/"/g,'\\"');
-return{checkHtml,minifyHtml,md,chkPkg,chkName,chkVer,xmlRes,jv,X,E}})();
+return{checkHtml,minifyHtml,md,X,E}})();
 
 /* ===== Phase 2 final · Download Pro, HTML Tools, Image to URL, Nova AI, APK builder =====
    Real behaviour only: no fake downloads, no fake AI replies, no fake public URLs. */
@@ -1537,30 +1438,6 @@ inp.addEventListener('input',()=>{inp.style.height='auto';inp.style.height=Math.
 document.querySelector('[data-tab="nova"]').addEventListener('click',()=>{if(!cur)cur=chats[0]||null;if(!cur)newChat();else{render();list()}setTimeout(scr,50)});
 ui()})();
 
-/* ================= HTML to APK: validation, splash/theme, file list, honest status ================= */
-const TH={dark:{sbc:'#0a0d1c',bg:'#080914',a:'@android:style/Theme.Material.NoActionBar'},light:{sbc:'#f1f2ff',bg:'#f1f2ff',a:'@android:style/Theme.Material.Light.NoActionBar'},violet:{sbc:'#4c1d95',bg:'#2e1065',a:'@android:style/Theme.Material.NoActionBar'}};let theme='dark';
-const hex=v=>/^#[0-9a-f]{6}$/i.test(v)?v:'#080914',lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
-window.tnApk={chk:(n,p)=>P2.chkName(n,B)||P2.chkPkg(p,B)||P2.chkVer(V('#vn').trim(),B),xml:P2.xmlRes,
- sp(){const bg=hex(V('#spBg'));return{t:P2.jv((V('#spT').trim()||V('#name').trim()||'TOOLNOVA').slice(0,30)),bg,fg:lum(bg)>.6?'#111111':'#ffffff'}},theme:()=>TH[theme].a,
- done(F){const ks=Object.keys(F),tot=ks.reduce((a,k)=>a+F[k].length,0);
-  $('#apkSt').innerHTML=`<div><span>${B('Android project ZIP','Android প্রজেক্ট ZIP')}</span><em class="y">${B('Ready','প্রস্তুত')} · ${ks.length} ${B('files','ফাইল')} · ${kb(tot)}</em></div><div><span>APK</span><em class="n">${B('Not built yet','এখনো build হয়নি')}</em></div>`;
-  $('#result h2').textContent=B('Android project ready (APK not built yet)','Android Project প্রস্তুত (APK এখনো build হয়নি)')}};
-{const nm=$('#name'),pk=$('#pkg');
- nm.insertAdjacentHTML('afterend','<div class="p2Er2" id="nmE" role="alert"></div>');pk.insertAdjacentHTML('afterend','<div class="p2Er2" id="pkE" role="alert"></div>');
- const live=()=>{const a=nm.value.trim()?P2.chkName(nm.value.trim(),B):'',b=pk.value.trim()?P2.chkPkg(pk.value.trim(),B):'';$('#nmE').textContent=a;$('#pkE').textContent=b;nm.classList.toggle('p2Bad',!!a);pk.classList.toggle('p2Bad',!!b)};nm.addEventListener('input',live);pk.addEventListener('input',live);live();
- $('#make').insertAdjacentHTML('beforebegin',`<div class="card formCard"><div class="sectionTitle"><span class="sectionIcon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 17h6"/></svg></span><div><b>${B('Splash & Theme','স্প্ল্যাশ ও থিম')}</b><small>${B('Loading screen and app colors','লোডিং স্ক্রিন ও অ্যাপের রং')}</small></div></div><label>${B('Theme','থিম')}</label><div class="apkTh" id="apkTh"><button type="button" data-th="dark" class="on">${B('Dark','ডার্ক')}</button><button type="button" data-th="light">${B('Light','লাইট')}</button><button type="button" data-th="violet">${B('Violet','ভায়োলেট')}</button></div><label for="spT">${B('Splash title','স্প্ল্যাশ টাইটেল')}</label><input id="spT" maxlength="30" placeholder="TOOLNOVA"><label for="spBg">${B('Splash background','স্প্ল্যাশ ব্যাকগ্রাউন্ড')}</label><input id="spBg" type="color" value="#080914" style="height:46px;padding:4px"><p class="hint">${B('The splash shows while the page loads. The theme sets the status bar color, splash color and the Android base theme.','পেজ লোড হওয়ার সময় স্প্ল্যাশ দেখায়। থিম স্ট্যাটাস বার, স্প্ল্যাশের রং ও Android base theme ঠিক করে।')}</p></div>`);
- $('#apkTh').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;theme=b.dataset.th;$$('#apkTh button').forEach(x=>x.classList.toggle('on',x==b));$('#sbc').value=TH[theme].sbc;$('#spBg').value=TH[theme].bg};
- $('#s-file').closest('.card').insertAdjacentHTML('afterend',`<div class="card formCard"><div class="sectionTitle"><span class="sectionIcon"><svg viewBox="0 0 24 24"><path d="M4 6h6l2 2h8v10H4z"/></svg></span><div><b>${B('Project files & build','প্রজেক্ট ফাইল ও বিল্ড')}</b><small>${B('What goes into your app','আপনার অ্যাপে যা যাবে')}</small></div></div><ul class="apkFiles" id="apkFiles"></ul><dl class="p2Meta"><dt>Min SDK</dt><dd>21</dd><dt>Target SDK</dt><dd>34</dd><dt>Gradle plugin</dt><dd>8.2.2 · Java 17</dd><dt>${B('Output','আউটপুট')}</dt><dd>${B('Android project ZIP (APK is built by GitHub Actions)','Android প্রজেক্ট ZIP (APK বানায় GitHub Actions)')}</dd></dl></div>`);
- const pf=()=>{const u=$('#apkFiles'),li=(n,s)=>`<li><span>${E(n)}</span><small>${s}</small></li>`;let h='';
-  if(src=='file'&&fileData){const k=Object.keys(fileData).sort();h=k.slice(0,60).map(x=>li(x,kb(fileData[x].length))).join('')+(k.length>60?li('… +'+(k.length-60),''):'')}
-  else if(src=='code'&&V('#code').trim())h=li('index.html',kb(bytes(V('#code'))));
-  else if(src=='url')h=li(V('#url').trim()||'URL',B('loaded live (no local files)','লাইভ লোড (লোকাল ফাইল নেই)'));
-  u.innerHTML=h||li(B('No project files yet','এখনো কোনো প্রজেক্ট ফাইল নেই'),'')};
- new MutationObserver(pf).observe($('#fh'),{childList:true,characterData:true,subtree:true});$$('[data-src]').forEach(b=>b.addEventListener('click',pf));$('#code').addEventListener('input',pf);$('#url').addEventListener('input',pf);pf();
- const r=$('#result');r.querySelector('p').insertAdjacentHTML('afterend','<div class="apkSt" id="apkSt"></div>');
- r.querySelector('#dl').insertAdjacentHTML('afterend',`<button class="btn ghost" type="button" id="apkGuide" style="margin-top:10px">${B('Build instructions','Build নির্দেশনা')}</button>`);
- $('#apkGuide').onclick=()=>$('.installGuide').scrollIntoView({behavior:'smooth',block:'center'})}
-
 /* ================= registration & navigation ================= */
 NT.registerTool({id:'dlp',cat:'dl',n:'Download Pro',run(){tab('dlp')},cost:0,daily:null,premium:false,phase:2});
 NT.registerTool({id:'ht',cat:'dev',n:'HTML Tools',run(){tab('htools')},cost:0,daily:null,premium:false,phase:2});
@@ -1589,6 +1466,163 @@ refreshProfile();
    lis.forEach((li,i)=>{li.className=n>=(i+1)*25-2?'ok':n>=i*25?'run':''})}
   if(k>=1)finish()}if(run)requestAnimationFrame(frame)};requestAnimationFrame(frame);
  setTimeout(()=>{if(L.isConnected){L.classList.add('out');document.body.classList.add('appIn');setTimeout(()=>L.remove(),900)}},9000)})();
+
+/* ===== HTML To APK — Render সার্ভার কানেক্টেড ===== */
+const APK_API = 'https://toolnova-server.onrender.com';
+let apkSrcType = 'html';
+let apkLogoData = '';
+let apkPollTimer = null;
+let apkFinalUrl = '';
+let apkFinalName = 'app.apk';
+let apkPollStart = 0;
+
+function apkSetSrc(type) {
+  apkSrcType = type;
+  document.querySelectorAll('#apkSrcSeg button').forEach(b => {
+    b.classList.toggle('on', b.dataset.src === type);
+  });
+  document.getElementById('apkPaneHtml').hidden = type !== 'html';
+  document.getElementById('apkPaneZip').hidden  = type !== 'zip';
+  document.getElementById('apkPaneUrl').hidden  = type !== 'url';
+}
+
+document.getElementById('apkLogo')?.addEventListener('change', e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  if (file.size > 6 * 1024 * 1024) {
+    alert('লোগো ফাইল ৬ MB-এর বেশি হতে পারবে না।');
+    e.target.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    apkLogoData = reader.result;
+    document.getElementById('apkLogoImg').src = apkLogoData;
+    document.getElementById('apkLogoName').textContent = file.name;
+    document.getElementById('apkLogoPreview').hidden = false;
+  };
+  reader.readAsDataURL(file);
+});
+
+function apkReset() {
+  if (apkPollTimer) { clearInterval(apkPollTimer); apkPollTimer = null; }
+  document.getElementById('apkStatusCard').style.display = 'none';
+  document.getElementById('apkResultBox').hidden = true;
+  document.getElementById('apkLoadingBox').hidden = false;
+  apkFinalUrl = '';
+}
+
+async function apkCreate() {
+  const name = (document.getElementById('apkAppName').value || '').trim();
+  if (!name) { alert('অ্যাপের নাম লিখুন।'); return; }
+
+  const payload = { app_name: name };
+  if (apkLogoData) payload.logo_b64 = apkLogoData;
+
+  if (apkSrcType === 'html') {
+    const html = document.getElementById('apkHtmlCode').value.trim();
+    if (!html) { alert('HTML কোড দিন।'); return; }
+    payload.html = html;
+  } else if (apkSrcType === 'url') {
+    const url = document.getElementById('apkUrl').value.trim();
+    if (!/^https?:\/\//i.test(url)) { alert('সঠিক URL দিন (https:// দিয়ে)।'); return; }
+    payload.url = url;
+  } else {
+    const f = document.getElementById('apkZipFile').files?.[0];
+    if (!f) { alert('ZIP ফাইল নির্বাচন করুন।'); return; }
+    payload.zip_b64 = await fileToBase64(f);
+  }
+
+  document.getElementById('apkStatusCard').style.display = 'block';
+  document.getElementById('apkLoadingBox').hidden = false;
+  document.getElementById('apkResultBox').hidden = true;
+  document.getElementById('apkStatusText').textContent = 'বিল্ড শুরু হচ্ছে...';
+  document.getElementById('apkStepText').textContent = 'সার্ভারে রিকোয়েস্ট পাঠানো হচ্ছে...';
+  document.getElementById('apkBar').style.width = '15%';
+
+  try {
+    const res = await fetch(APK_API + '/api/apk/build', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!data.ok || !data.run_id) {
+      throw new Error(data.error || 'বিল্ড শুরু করা যায়নি');
+    }
+    apkPollStart = Date.now();
+    document.getElementById('apkStatusText').textContent = 'বিল্ড চলছে...';
+    document.getElementById('apkStepText').textContent = 'GitHub Actions-এ বিল্ড হচ্ছে... (২-৫ মিনিট)';
+    document.getElementById('apkBar').style.width = '35%';
+    apkPoll(data.run_id);
+  } catch (err) {
+    apkShowError('সার্ভারে সংযোগ ব্যর্থ: ' + err.message);
+  }
+}
+
+function apkPoll(runId) {
+  if (apkPollTimer) clearInterval(apkPollTimer);
+  apkPollTimer = setInterval(async () => {
+    try {
+      if (Date.now() - apkPollStart > 6 * 60 * 1000) {
+        clearInterval(apkPollTimer); apkPollTimer = null;
+        apkShowError('সময় শেষ—বিল্ড সম্পন্ন হয়নি');
+        return;
+      }
+      const res = await fetch(APK_API + '/api/apk/status/' + runId);
+      const data = await res.json();
+      if (data.ok && data.status === 'completed' && data.apk_url) {
+        clearInterval(apkPollTimer); apkPollTimer = null;
+        apkFinalUrl = data.apk_url;
+        apkFinalName = data.apk_name || 'app.apk';
+        document.getElementById('apkBar').style.width = '100%';
+        document.getElementById('apkResultTitle').textContent = '✅ APK সফলভাবে তৈরি হয়েছে!';
+        document.getElementById('apkResultName').textContent = 'ফাইল: ' + apkFinalName;
+        document.getElementById('apkLoadingBox').hidden = true;
+        document.getElementById('apkResultBox').hidden = false;
+      } else if (data.ok === false) {
+        clearInterval(apkPollTimer); apkPollTimer = null;
+        apkShowError(data.error || 'বিল্ড ব্যর্থ হয়েছে');
+      } else {
+        document.getElementById('apkBar').style.width = '60%';
+      }
+    } catch (e) {
+      // নেটওয়ার্ক এরর হলে চুপচাপ অপেক্ষা
+    }
+  }, 8000);
+}
+
+async function apkDownloadFinal() {
+  if (!apkFinalUrl) return;
+  try {
+    const res = await fetch(apkFinalUrl);
+    if (!res.ok) throw new Error('ডাউনলোড ব্যর্থ');
+    const blob = await res.blob();
+    const a = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    a.href = url; a.download = apkFinalName;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 500);
+    alert('APK ডাউনলোড শুরু হয়েছে! ফোনের Downloads ফোল্ডার দেখুন।');
+  } catch (e) {
+    alert('ডাউনলোড ব্যর্থ: ' + e.message);
+  }
+}
+
+function apkShowError(msg) {
+  document.getElementById('apkStatusText').textContent = '❌ বিল্ড ব্যর্থ';
+  document.getElementById('apkStepText').textContent = msg;
+  document.getElementById('apkBar').style.width = '0%';
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
 </script>
 <script id="tn-bridge">
 /* ToolNova <-> Admin bridge v2 (live sync; optional cloud via window.TN_CLOUD or localStorage tn_cloud). Additive block: reads admin settings from localStorage key "tn_admin"
