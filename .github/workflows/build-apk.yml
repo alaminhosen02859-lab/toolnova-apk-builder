@@ -126,7 +126,7 @@ jobs:
           }
           EOF
 
-          echo '<!DOCTYPE html><html><body><h1>Hello from ToolNova APK!</h1></body></html>' > app/src/main/assets/index.html
+          cp ToolNova.html app/src/main/assets/index.html
 
           cat > local.properties << EOF
           sdk.dir=$ANDROID_HOME
