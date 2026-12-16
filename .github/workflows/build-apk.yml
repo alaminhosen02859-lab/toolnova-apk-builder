@@ -24,6 +24,19 @@ jobs:
           mkdir -p app/src/main/java/com/toolnova/myapp
 
           cat > settings.gradle << 'EOF'
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
           include ':app'
           rootProject.name = 'MyApp'
           EOF
