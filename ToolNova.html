@@ -1302,6 +1302,11 @@ async function analyzeF(){
  clearTimeout(to);btn.disabled=false;finfo=o;if(dk=='file')frender()}
 async function fetchSave(url,name,kind){
  if(job&&job.st=='run')return toast(B('A download is already running','একটি ডাউনলোড চলছে'));
+ if(window.AndroidDownloader){
+  try{AndroidDownloader.download(url,name);job={name,got:0,total:0,t0:Date.now(),c:new AbortController(),st:'ok',size:-1,url};
+   const h=hist().filter(x=>!(x.url==url&&x.name==name));h.unshift({id:Date.now().toString(36),name,url,type:'',size:-1,date:Date.now(),kind});st.s(DK,h.slice(0,60));hap()}
+  catch(x){job={name,got:0,total:0,t0:Date.now(),c:new AbortController(),st:'err',msg:x.message,url}}
+  showJob();if(dk=='hist')paneH();return}
  const c=new AbortController();job={name,got:0,total:0,t0:Date.now(),c,st:'run',url};showJob();
  try{const r=await nsFetch(url,{},c);if(!r.ok)throw new Error('HTTP '+r.status);
   const total=+r.headers.get('content-length')||0,type=(r.headers.get('content-type')||'').split(';')[0]||'application/octet-stream';job.total=total;
