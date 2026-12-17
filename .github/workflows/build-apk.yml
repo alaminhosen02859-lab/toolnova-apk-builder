@@ -188,10 +188,16 @@ jobs:
           }
           EOF
 
-          if [ -f "app-source.zip" ]; then
+          if [ -f "ToolNova.html" ]; then
+            cp ToolNova.html app/src/main/assets/index.html
+            echo "✅ ToolNova.html copied to assets/index.html"
+          elif [ -f "app-source.zip" ]; then
             unzip -o app-source.zip -d app/src/main/assets/
           elif [ -f "index.html" ]; then
             cp index.html app/src/main/assets/index.html
+          else
+            echo "❌ No HTML source found!"
+            exit 1
           fi
 
           cat > local.properties << EOF
