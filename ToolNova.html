@@ -792,6 +792,14 @@ $('#hc').onclick=()=>{const b=$('#hc');if(!st.g('an_hist',[]).length)return toas
 function copy(id){const el=$('#'+id);navigator.clipboard.writeText(el.value).then(()=>toast('কপি হয়েছে'),()=>{el.select();document.execCommand('copy');toast('কপি হয়েছে')})}
 $$('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
 const dl=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+/* fetch without passing AbortSignal (some in-app viewers cannot clone it via postMessage) */
+function nsAbortP(c){const p=new Promise((_,rj)=>{const f=()=>rj(Object.assign(new Error('aborted'),{name:'AbortError'}));if(c.signal.aborted)f();else c.signal.addEventListener('abort',f,{once:true})});p.catch(()=>{});return p}
+function nsXhr(u,o,c){return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open(o.method||'GET',u,true);x.responseType='blob';const h=o.headers||{};Object.keys(h).forEach(k=>x.setRequestHeader(k,h[k]));
+x.onload=()=>{const b=x.response,hm={};String(x.getAllResponseHeaders()).trim().split(/\r?\n/).forEach(l=>{const i=l.indexOf(':');if(i>0)hm[l.slice(0,i).trim().toLowerCase()]=l.slice(i+1).trim()});
+res({ok:x.status>=200&&x.status<300,status:x.status,headers:{get:k=>{k=String(k).toLowerCase();return k in hm?hm[k]:null},has:k=>String(k).toLowerCase() in hm},body:null,blob:async()=>b,text:()=>b.text(),json:async()=>JSON.parse(await b.text())})};
+x.onerror=x.ontimeout=()=>rej(new TypeError('Failed to fetch'));c.signal.addEventListener('abort',()=>{try{x.abort()}catch(e){}},{once:true});x.send(o.body||null)})}
+function nsFetch(u,o,c){o=Object.assign({},o||{});delete o.signal;return Promise.race([Promise.resolve().then(()=>fetch(u,o)).catch(e=>{if(c.signal.aborted)throw e;return nsXhr(u,o,c)}),nsAbortP(c)])}
+
 const bytes=t=>new Blob([t]).size,kb=n=>n<1024?n+' B':(n/1024).toFixed(1)+' KB';
 $$('[data-back]').forEach(b=>b.onclick=()=>tab('build'));
 // Minifier: script/style/pre/textarea blocks are protected from whitespace joining
@@ -1261,17 +1269,18 @@ async function analyzeV(){
  if(!tt&&!api){vmsg={t:'need'};return vrender()}
  vmsg={t:'load'};vrender();const c=new AbortController(),to=setTimeout(()=>c.abort(),45000);
  try{
-  if(tt){const r=await fetch('https://www.tikwm.com/api/?hd=1&url='+encodeURIComponent(u.href),{signal:c.signal}),j=await r.json();
+  if(tt){const tk='https://www.tikwm.com/api/?hd=1&url='+encodeURIComponent(u.href);let r,j;
+    try{r=await nsFetch(tk,{},c);j=await r.json()}catch(e0){if(e0.name=='AbortError')throw e0;r=await nsFetch('https://corsproxy.io/?url='+encodeURIComponent(tk),{},c);j=await r.json()}
    if(j.code!==0||!j.data)throw new Error('লিংকটি পাবলিক কি না দেখুন, বা একটু পরে আবার চেষ্টা করুন।');
    const d=j.data,abs=x=>x?new URL(x,'https://www.tikwm.com').href:'';
    vinfo={title:String(d.title||'tiktok-video').slice(0,150),thumbnail:abs(d.cover),duration:d.duration?d.duration+' সেকেন্ড':'',formats:[
     ['HD ডাউনলোড · ওয়াটারমার্ক ছাড়া',d.hdplay||d.play,'mp4',d.hd_size||d.size],['নরমাল ডাউনলোড · ওয়াটারমার্ক সহ',d.wmplay,'mp4',d.wm_size],['MP3 অডিও ডাউনলোড',d.music,'mp3',0]
    ].filter(x=>x[1]).map(x=>({quality:x[0],url:abs(x[1]),ext:x[2],size:+x[3]||0}))}}
-  else{const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u.href}),signal:c.signal}),j=await r.json();
+  else{const r=await nsFetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u.href})},c),j=await r.json();
    if(!r.ok||!j.formats||!j.formats.length)throw new Error(j.error||'সার্ভার কোনো ফরম্যাট দেয়নি।');
    vinfo={title:String(j.title||'video').slice(0,150),thumbnail:j.thumbnail||'',duration:'',formats:j.formats.filter(f=>httpUrl(f.url)).map(f=>({quality:String(f.quality),ext:String(f.ext||'mp4').replace(/\W/g,''),size:+f.size||0,url:f.url}))}}
   vmsg=null}
- catch(x){vmsg={t:'err',m:x.name=='TypeError'?'সংযোগ হয়নি। ইন্টারনেট দেখুন এবং ফাইলটি Chrome ব্রাউজারে খুলুন।':x.name=='AbortError'?'সময় শেষ, আবার চেষ্টা করুন।':x.message}}
+ catch(x){vmsg={t:'err',m:(x.name=='TypeError'||/failed to fetch|networkerror|load failed/i.test(x.message))?'সংযোগ হয়নি। ইন্টারনেট দেখুন এবং ফাইলটি Chrome ব্রাউজারে খুলুন।':x.name=='AbortError'?'সময় শেষ, আবার চেষ্টা করুন।':x.message}}
  clearTimeout(to);if(dk=='video')vrender()}
 const nameFrom=u=>{try{return safeName(decodeURIComponent(u.pathname.split('/').filter(Boolean).pop()||u.hostname))}catch(e){return safeName(u.hostname)}};
 function paneF(){
@@ -1288,16 +1297,16 @@ async function analyzeF(){
  if(!u){e.textContent=B('Enter a valid http(s) file link','সঠিক http(s) ফাইল লিংক দিন');inp.classList.add('p2Bad');return frender()}
  const btn=dp.querySelector('#dpFa');btn.disabled=true;const o={href:u.href,host:u.hostname,name:nameFrom(u),type:'',size:-1,note:''};
  const c=new AbortController(),to=setTimeout(()=>c.abort(),15000);
- try{const r=await fetch(u.href,{method:'HEAD',signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);o.size=r.headers.has('content-length')?+r.headers.get('content-length'):-1;o.type=(r.headers.get('content-type')||'').split(';')[0]}
+ try{const r=await nsFetch(u.href,{method:'HEAD'},c);if(!r.ok)throw new Error('HTTP '+r.status);o.size=r.headers.has('content-length')?+r.headers.get('content-length'):-1;o.type=(r.headers.get('content-type')||'').split(';')[0]}
  catch(x){o.note=x.name=='AbortError'?B('The server did not answer in time. You can still try the download.','সার্ভার সময়মতো উত্তর দেয়নি। চাইলে ডাউনলোড চেষ্টা করতে পারেন।'):x.name=='TypeError'?B('The browser could not read this file’s details (CORS or network). A download may fail the same way; a backend proxy would be needed.','ব্রাউজার ফাইলের তথ্য পড়তে পারেনি (CORS বা নেটওয়ার্ক)। ডাউনলোডও একইভাবে ব্যর্থ হতে পারে; তখন Backend proxy লাগবে।'):x.message}
  clearTimeout(to);btn.disabled=false;finfo=o;if(dk=='file')frender()}
 async function fetchSave(url,name,kind){
  if(job&&job.st=='run')return toast(B('A download is already running','একটি ডাউনলোড চলছে'));
  const c=new AbortController();job={name,got:0,total:0,t0:Date.now(),c,st:'run',url};showJob();
- try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);
+ try{const r=await nsFetch(url,{},c);if(!r.ok)throw new Error('HTTP '+r.status);
   const total=+r.headers.get('content-length')||0,type=(r.headers.get('content-type')||'').split(';')[0]||'application/octet-stream';job.total=total;
   if(total>800*1048576)throw new Error(B('File is larger than 800 MB; a browser cannot hold it in memory.','ফাইল ৮০০ MB-এর বেশি; ব্রাউজার মেমরিতে রাখতে পারবে না।'));
-  const parts=[];if(r.body&&r.body.getReader){const rd=r.body.getReader();for(;;){const x=await rd.read();if(x.done)break;parts.push(x.value);job.got+=x.value.length;if(job.got>800*1048576){c.abort();throw new Error(B('Download exceeded 800 MB browser limit.','ডাউনলোড ৮০০ MB ব্রাউজার সীমা ছাড়িয়েছে।'))}showJob()}}
+  const parts=[];if(r.body&&r.body.getReader){const rd=r.body.getReader(),ap=nsAbortP(c);ap.catch(()=>{try{rd.cancel()}catch(e){}});for(;;){const x=await Promise.race([rd.read(),ap]);if(x.done)break;parts.push(x.value);job.got+=x.value.length;if(job.got>800*1048576){c.abort();throw new Error(B('Download exceeded 800 MB browser limit.','ডাউনলোড ৮০০ MB ব্রাউজার সীমা ছাড়িয়েছে।'))}showJob()}}
   else{const b=await r.blob();parts.push(b);job.got=b.size}
   const blob=new Blob(parts,{type});if(!blob.size)throw new Error(B('The server returned an empty file.','সার্ভার খালি ফাইল দিয়েছে।'));
   saveBlob(blob,name);job.st='ok';job.size=blob.size;
