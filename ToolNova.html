@@ -577,8 +577,8 @@ body.light .p2Note{color:#92400e}body.light .p2Er{color:#9f1239}body.light .p2Ok
 
     <div id="apkPaneZip" style="margin-top:12px" hidden>
       <label for="apkZipFile">ZIP ফাইল</label>
-      <input id="apkZipFile" type="file" accept=".zip,application/zip">
-      <p class="hint">HTML সহ সম্পূর্ণ ওয়েবসাইটের ZIP ফাইল দিন।</p>
+      <input id="apkZipFile" type="file" accept=".zip,.html,.htm,application/zip,application/x-zip-compressed,text/html,*/*">
+      <p class="hint">একটি HTML ফাইল অথবা সম্পূর্ণ ওয়েবসাইটের ZIP ফাইল দিন।</p>
     </div>
 
     <div id="apkPaneUrl" style="margin-top:12px" hidden>
@@ -1530,7 +1530,12 @@ async function apkCreate() {
   } else {
     const f = document.getElementById('apkZipFile').files?.[0];
     if (!f) { alert('ZIP ফাইল নির্বাচন করুন।'); return; }
-    payload.zip_b64 = await fileToBase64(f);
+    if (/\.html?$/i.test(f.name) || f.type === 'text/html') {
+      payload.html = (await f.text()).trim();
+      if (!payload.html) { alert('HTML ফাইলটি খালি।'); return; }
+    } else {
+      payload.zip_b64 = await fileToBase64(f);
+    }
   }
 
   document.getElementById('apkStatusCard').style.display = 'block';
